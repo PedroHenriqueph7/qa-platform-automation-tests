@@ -1,0 +1,16 @@
+services:
+  clinica-api:
+    # URL da API de Desenvolvimento na Nuvem
+    base-uri: ${CLINICA_API_URL:https://api-hml.clinica-na-nuvem.com.br}
+
+spring:
+  datasource:
+    # Conexão direta com o PostgreSQL na Nuvem
+    url: ${DB_URL:jdbc:postgresql://hml-db-instance.nuvem.com:5432/clinica_db}
+    username: ${DB_USER:qa_automation}
+    password: ${DB_PASS:sua_senha_segura_de_qa}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # Otimização do pool de conexões para testes curtos
+      maximum-pool-size: 5
+      connection-timeout: 30000

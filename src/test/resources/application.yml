@@ -1,0 +1,7 @@
+spring:
+  main:
+    # Impede o Spring de levantar um Tomcat/Netty embutido. Economiza Memória.
+    web-application-type: none
+  profiles:
+    # Se nenhuma variável for passada no pipeline, o default é 'dev'
+    active: ${SPRING_PROFILES_ACTIVE:dev}

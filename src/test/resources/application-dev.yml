@@ -1,0 +1,19 @@
+services:
+  clinica-api:
+    # URL da API de Desenvolvimento na Nuvem
+    base-uri: ${CLINICA_API_URL:http://localhost:8080/}
+  pix-api:
+    # URL da API de Desenvolvimento na Nuvem
+    base-uri: ${PIX_API_URL:http://localhost:8080/}
+
+spring:
+  datasource:
+    # Conexão direta com o PostgreSQL na Nuvem
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/db_pix_manager}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:jdbc}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # Otimização do pool de conexões para testes curtos
+      maximum-pool-size: 5
+      connection-timeout: 30000
